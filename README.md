@@ -1,49 +1,48 @@
 <p align="center">
-  <img src="./metrics.svg" alt="Solomag's GitHub metrics">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=800&color=2F81F7&center=true&vCenter=true&width=620&lines=Hi%2C+I'm+Solo+%F0%9F%91%8B;I+remove+ads+from+Android+apps;I+hack+on+TidaLuna+for+TIDAL;I+keep+TESL+alive+on+Android;I+tweak+Windows+with+Windhawk" alt="Hi, I'm Solo">
 </p>
 
-### Hi, I'm Solo 👋
+<p align="center">
+  Small tools that remove annoyances: ads, clutter and missing features in apps I use every day.<br>
+  <b>Kotlin · C# · TypeScript · Xposed/LSPosed · Frida · BepInEx</b>
+</p>
 
-I make small tools that remove annoyances: ads, clutter and missing features in apps I use every day.
-Mostly Android mods, Windows utilities, browser extensions and game tools — all free and open source.
+### ⭐ Featured
 
-**Stack:** Kotlin · C# · TypeScript · JavaScript · Xposed/LSPosed · Frida · BepInEx
+<p align="center">
+  <a href="https://github.com/ssorgatem/tesl-reborn-android"><img src="https://github-readme-stats.vercel.app/api/pin/?username=ssorgatem&repo=tesl-reborn-android&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
+  <a href="https://github.com/Solomag/scryfall-toolkit"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Solomag&repo=scryfall-toolkit&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
+  <a href="https://github.com/Solomag/lunatic-ui"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Solomag&repo=lunatic-ui&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
+  <a href="https://github.com/Solomag/LibreRadio"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Solomag&repo=LibreRadio&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
+</p>
 
----
+<sub>tesl-reborn-android — main contributor · scryfall-toolkit on <a href="https://chromewebstore.google.com/detail/scryfall-toolkit-preview/ofpociogpmmgfjgjnfppnllabhjjnclf">Chrome</a> and <a href="https://addons.mozilla.org/firefox/addon/scryfall-toolkit/">Firefox</a></sub>
 
-#### ⭐ Featured
-**[tesl-reborn-android](https://github.com/ssorgatem/tesl-reborn-android)** — brings The Elder Scrolls: Legends back to Android on the TESL Reborn servers. A Builder patches the original game APK (no root), hooks add fixes and features, and updates arrive over the air. *Main contributor.*
+### 🔨 Recently merged
 
-**[scryfall-toolkit](https://github.com/Solomag/scryfall-toolkit)** — browser extension for Scryfall: shared card clipboard, Tagger tags, extra format legalities, dark theme, EDHREC and CardTrader data. Available for [Chrome](https://chromewebstore.google.com/detail/scryfall-toolkit-preview/ofpociogpmmgfjgjnfppnllabhjjnclf) and [Firefox](https://addons.mozilla.org/firefox/addon/scryfall-toolkit/).
+<!-- recent:start -->
+- [Update rdp-icon-refresh to 1.1](https://github.com/ramensoftware/windhawk-mods/pull/8045) — **windhawk-mods** · 2026-11-29
+- [tidal-test-instance: explicit login flag, start lock, cleanup, copy instead of hard links](https://github.com/Inrixia/TidaLuna/pull/350) — **TidaLuna** · 2026-11-28
+- [Reject interceptActionResp when a failure action arrives](https://github.com/Inrixia/TidaLuna/pull/313) — **TidaLuna** · 2026-11-28
+- [Ignore unknown quality tags in Quality and MediaItem](https://github.com/Inrixia/TidaLuna/pull/314) — **TidaLuna** · 2026-11-27
+- [Test the real Tracer, ftch and redux actions, and fix Messager's warn severity](https://github.com/Inrixia/TidaLuna/pull/311) — **TidaLuna** · 2026-11-27
+- [Remove an unreachable check in resolveAbsolutePath and test its fallback](https://github.com/Inrixia/TidaLuna/pull/327) — **TidaLuna** · 2026-11-27
+<!-- recent:end -->
 
-#### 📻 Radio
-| Project | What it is |
-|---|---|
-| [**GaGa**](https://github.com/Solomag/GaGa) | Tiny radio player for the Windows tray. One small exe, no install: https streams, FLAC, track titles, station search. |
-| [**LibreRadio**](https://github.com/Solomag/LibreRadio) | Free, ad-free internet radio for Android, Android Auto, TV and Automotive. |
+<sub>Updated daily · 42 PRs in TidaLuna, 24 in luna-plugins, 10 in FacebookAppAdsRemover</sub>
 
-#### 🎵 Music
-| Project | What I did |
-|---|---|
-| [**Lunatic**](https://github.com/Solomag/lunatic-ui) | TIDAL-native settings UI and appearance editor for TidaLuna: plugin manager, plugin store, themes. |
-| [**TidalConnectTailscale**](https://github.com/Solomag/TidalConnectTailscale) | LSPosed module that shows your PC's TidaLuna receiver in TIDAL Android's device list over Tailscale, also on mobile data. |
-| [**TidaLuna**](https://github.com/Inrixia/TidaLuna) | Client mod for the Tidal desktop app. *Contributor, 42 merged PRs:* plugin store, keyboard shortcuts and playlist editing, FLAC and video downloads, Linux MPRIS fixes and more. |
-| [**luna-plugins**](https://github.com/Inrixia/luna-plugins) | Official TidaLuna plugins. *Contributor, 24 merged PRs:* DesktopConnect remote sessions, SongDownloader, TidalTags quality tags, RealMAX, LastFM and ListenBrainz scrobbling fixes. |
+### 📈 Last 31 days
 
-#### 🛡️ Ad-free Android (Xposed / LSPosed)
-| Project | What it is |
-|---|---|
-| [**playstore-adblock**](https://github.com/hxreborn/playstore-adblock) | Removes ads, sponsored apps and promoted recommendations from Google Play. *Contributor.* |
-| [**FacebookAppAdsRemover**](https://github.com/Loukious/FacebookAppAdsRemover) | Removes ads from the Facebook app. *Contributor.* |
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Solomag&theme=github-compact&hide_border=true&area=true&bg_color=00000000" width="100%">
 
-#### 🪟 Windhawk mods
-| Mod | What it does |
-|---|---|
-| [**Hide Empty Optical Drives**](https://windhawk.net/mods/hide-empty-optical-drives-shell) | Hides empty CD/DVD/BD drives from This PC while keeping them usable. |
-| [**Tray Ghost Icon Cleaner**](https://windhawk.net/mods/tray-ghost-cleaner) | Removes tray icons left behind by crashed or killed programs right away. |
+<details>
+<summary><b>More projects</b></summary>
 
-#### 🃏 Games
-| Project | What it is |
-|---|---|
-| [**RDT-Android**](https://github.com/Solomag/RDT-Android) | Deck tracker for the TESL Reborn Android port (Frida). |
+- **[GaGa](https://github.com/Solomag/GaGa)** — tiny radio player for the Windows tray, one exe
+- **[TidalConnectTailscale](https://github.com/Solomag/TidalConnectTailscale)** — TIDAL Connect to your PC over Tailscale, also on mobile data
+- **[RDT-Android](https://github.com/Solomag/RDT-Android)** — deck tracker for the TESL Reborn Android port
+- **[TidaLuna](https://github.com/Inrixia/TidaLuna)** and **[luna-plugins](https://github.com/Inrixia/luna-plugins)** — contributor: plugin store, downloads, scrobbling, remote sessions
+- **[playstore-adblock](https://github.com/hxreborn/playstore-adblock)**, **[FacebookAppAdsRemover](https://github.com/Loukious/FacebookAppAdsRemover)** — contributor, ad-free Android
+- Windhawk mods: **[Hide Empty Optical Drives](https://windhawk.net/mods/hide-empty-optical-drives-shell)**, **[Tray Ghost Icon Cleaner](https://windhawk.net/mods/tray-ghost-cleaner)**
 
+</details>
