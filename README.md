@@ -10,10 +10,10 @@
 ### ⭐ Featured
 
 <p align="center">
-  <a href="https://github.com/ssorgatem/tesl-reborn-android"><img src="https://github-readme-stats.vercel.app/api/pin/?username=ssorgatem&repo=tesl-reborn-android&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
-  <a href="https://github.com/Solomag/scryfall-toolkit"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Solomag&repo=scryfall-toolkit&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
-  <a href="https://github.com/Solomag/lunatic-ui"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Solomag&repo=lunatic-ui&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
-  <a href="https://github.com/Solomag/LibreRadio"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Solomag&repo=LibreRadio&theme=transparent&hide_border=true&description_lines_count=2" width="49%"></a>
+  <a href="https://github.com/ssorgatem/tesl-reborn-android"><img src="./cards/tesl-reborn-android.svg" width="49%"></a>
+  <a href="https://github.com/Solomag/scryfall-toolkit"><img src="./cards/scryfall-toolkit.svg" width="49%"></a>
+  <a href="https://github.com/Solomag/lunatic-ui"><img src="./cards/lunatic-ui.svg" width="49%"></a>
+  <a href="https://github.com/Solomag/LibreRadio"><img src="./cards/LibreRadio.svg" width="49%"></a>
 </p>
 
 <sub>tesl-reborn-android — main contributor · scryfall-toolkit on <a href="https://chromewebstore.google.com/detail/scryfall-toolkit-preview/ofpociogpmmgfjgjnfppnllabhjjnclf">Chrome</a> and <a href="https://addons.mozilla.org/firefox/addon/scryfall-toolkit/">Firefox</a></sub>
@@ -43,6 +43,6 @@
 - **[RDT-Android](https://github.com/Solomag/RDT-Android)** — deck tracker for the TESL Reborn Android port
 - **[TidaLuna](https://github.com/Inrixia/TidaLuna)** and **[luna-plugins](https://github.com/Inrixia/luna-plugins)** — contributor: plugin store, downloads, scrobbling, remote sessions
 - **[playstore-adblock](https://github.com/hxreborn/playstore-adblock)**, **[FacebookAppAdsRemover](https://github.com/Loukious/FacebookAppAdsRemover)** — contributor, ad-free Android
-- Windhawk mods: **[Hide Empty Optical Drives](https://windhawk.net/mods/hide-empty-optical-drives-shell)**, **[Tray Ghost Icon Cleaner](https://windhawk.net/mods/tray-ghost-cleaner)**
+- Windhawk mods: **[Hide Empty Optical Drives](https://windhawk.net/mods/hide-empty-optical-drives-shell)**, **[Tray Ghost Icon Cleaner](https://windhawk.net/mods/tray-ghost-cleaner)**, **[Sharp Taskbar Icons After RDP](https://windhawk.net/mods/rdp-icon-refresh)**
 
 </details>

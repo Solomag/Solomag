@@ -23,6 +23,58 @@ for i in items[:LIMIT]:
     title = i["title"].replace("|", "\\|")
     lines.append(f"- [{title}]({i['html_url']}) — **{repo.split('/')[1]}** · {date}")
 
+CARDS = ["ssorgatem/tesl-reborn-android", "Solomag/scryfall-toolkit",
+         "Solomag/lunatic-ui", "Solomag/LibreRadio"]
+LANG_COLORS = {"Kotlin": "#A97BFF", "TypeScript": "#3178C6", "JavaScript": "#F1E05A",
+               "C#": "#178600", "Java": "#B07219", "Python": "#3572A5"}
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def wrap(text, width=52, lines=2):
+    words, out, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > width:
+            out.append(cur)
+            cur = w
+            if len(out) == lines:
+                break
+        else:
+            cur = f"{cur} {w}".strip()
+    else:
+        out.append(cur)
+    if len(out) == lines and len(" ".join(out)) < len(text):
+        out[-1] = out[-1].rstrip(".,") + "…"
+    return out[:lines]
+
+
+def card(full):
+    r = json.loads(subprocess.run(["gh", "api", f"repos/{full}"], capture_output=True,
+                                  text=True, encoding="utf-8", check=True).stdout)
+    name, lang = r["name"], r.get("language") or ""
+    desc = wrap(r.get("description") or "")
+    tspans = "".join(f'<tspan x="20" dy="{0 if i == 0 else 18}">{esc(l)}</tspan>'
+                     for i, l in enumerate(desc))
+    owner = "" if r["owner"]["login"] == USER else f'<tspan fill="#8b949e" font-weight="400">{esc(r["owner"]["login"])}/</tspan>'
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120">
+<rect x="0.5" y="0.5" width="399" height="119" rx="8" fill="none" stroke="#8b949e" stroke-opacity="0.35"/>
+<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif">
+<text x="20" y="32" font-size="16" font-weight="600" fill="#2f81f7">{owner}{esc(name)}</text>
+<text x="20" y="58" font-size="13" fill="#8b949e">{tspans}</text>
+<circle cx="26" cy="100" r="6" fill="{LANG_COLORS.get(lang, '#8b949e')}"/>
+<text x="38" y="104" font-size="12" fill="#8b949e">{esc(lang)}</text>
+<text x="380" y="104" font-size="12" fill="#8b949e" text-anchor="end">★ {r["stargazers_count"]}</text>
+</g></svg>'''
+    path = README.parent / "cards" / f"{name}.svg"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(svg, encoding="utf-8")
+
+
+for c in CARDS:
+    card(c)
+
 text = README.read_text(encoding="utf-8")
 new = re.sub(r"(<!-- recent:start -->\n).*?(<!-- recent:end -->)",
              lambda m: m.group(1) + "\n".join(lines) + "\n" + m.group(2),
