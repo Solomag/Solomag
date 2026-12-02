@@ -75,6 +75,34 @@ def card(full):
 for c in CARDS:
     card(c)
 
+
+def activity():
+    q = 'query{user(login:"%s"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}' % USER
+    r = json.loads(subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"], capture_output=True,
+                                  text=True, encoding="utf-8", check=True).stdout)
+    weeks = r["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    days = [d for w in weeks for d in w["contributionDays"]][-31:]
+    W, H, L, T, B = 820, 200, 40, 20, 30
+    top = max(max(d["contributionCount"] for d in days), 1)
+    pw, ph = W - L - 15, H - T - B
+    pts = [(L + i * pw / 30, T + ph - d["contributionCount"] * ph / top) for i, d in enumerate(days)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = f"{L},{T + ph} {line} {pts[-1][0]:.1f},{T + ph}"
+    grid = "".join(f'<line x1="{L}" x2="{W - 15}" y1="{T + ph * k / 4:.1f}" y2="{T + ph * k / 4:.1f}" stroke="#8b949e" stroke-opacity="0.2"/>'
+                   f'<text x="{L - 6}" y="{T + ph * k / 4 + 4:.1f}" text-anchor="end">{round(top * (4 - k) / 4)}</text>' for k in range(5))
+    labels = "".join(f'<text x="{pts[i][0]:.1f}" y="{H - 8}" text-anchor="middle">{days[i]["date"][5:].replace("-", ".")}</text>'
+                     for i in range(0, 31, 5))
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="#2f81f7"/>' for x, y in pts)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif" font-size="11" fill="#8b949e">{grid}{labels}</g>
+<polygon points="{area}" fill="#2f81f7" fill-opacity="0.15"/>
+<polyline points="{line}" fill="none" stroke="#2f81f7" stroke-width="2" stroke-linejoin="round"/>{dots}
+</svg>'''
+    (README.parent / "cards" / "activity.svg").write_text(svg, encoding="utf-8")
+
+
+activity()
+
 text = README.read_text(encoding="utf-8")
 new = re.sub(r"(<!-- recent:start -->\n).*?(<!-- recent:end -->)",
              lambda m: m.group(1) + "\n".join(lines) + "\n" + m.group(2),

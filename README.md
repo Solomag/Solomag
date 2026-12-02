@@ -33,7 +33,7 @@
 
 ### 📈 Last 31 days
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Solomag&theme=github-compact&hide_border=true&area=true&bg_color=00000000" width="100%">
+<img src="./cards/activity.svg" width="100%">
 
 <details>
 <summary><b>More projects</b></summary>
