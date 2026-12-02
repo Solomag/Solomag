@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=800&color=2F81F7&center=true&vCenter=true&width=620&lines=Hi%2C+I'm+Solo+%F0%9F%91%8B;I+remove+ads+from+Android+apps;I+hack+on+TidaLuna+for+TIDAL;I+keep+TESL+alive+on+Android;I+tweak+Windows+with+Windhawk" alt="Hi, I'm Solo">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=800&color=2F81F7&center=true&vCenter=true&width=620&lines=Hi%2C+I'm+Solo+%F0%9F%91%8B;I+remove+ads+from+Android+apps;I+build+features+for+TIDAL+with+TidaLuna;I+keep+TESL+alive+on+Android;I+tweak+Windows+with+Windhawk" alt="Hi, I'm Solo">
 </p>
 
 <p align="center">
