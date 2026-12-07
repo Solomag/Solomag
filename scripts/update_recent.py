@@ -236,13 +236,21 @@ def impact():
     downloads = sum(a["download_count"] for r in ("LibreRadio", "GaGa", "scryfall-toolkit", "TidalConnectTailscale")
                     for rel in gh_json(f"repos/{USER}/{r}/releases?per_page=100") for a in rel["assets"])
     amo = get_json("https://addons.mozilla.org/api/v5/addons/addon/scryfall-toolkit/")["average_daily_users"]
+    import urllib.request
+    cws = urllib.request.Request(
+        "https://chromewebstore.google.com/detail/ofpociogpmmgfjgjnfppnllabhjjnclf?hl=en",
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36",
+                 "Accept-Language": "en"})
+    with urllib.request.urlopen(cws, timeout=30) as f:
+        m = re.search(r">([\d,]+) users?<", f.read().decode("utf-8", "replace"))
+    chrome = int(m.group(1).replace(",", "")) if m else 0
     prs = gh_json("-X", "GET", "search/issues", "-f",
                   f"q=author:{USER} is:pr is:merged is:public -user:{USER}")["total_count"]
     tiles = [
         (wh_users, "people use my Windhawk mods", f"{len(mods)} mods · rated {stars:.1f} ★ by {votes}"),
         (downloads, "app downloads", "LibreRadio, GaGa and more"),
         (prs, "PRs merged upstream", "TidaLuna, luna-plugins and more"),
-        (amo, "daily Firefox users", "scryfall-toolkit on AMO"),
+        (amo + chrome, "scryfall-toolkit users", f"{chrome} Chrome · {amo} Firefox"),
     ]
     tw, th, g = 200, 104, 10
     W = 4 * tw + 3 * g
