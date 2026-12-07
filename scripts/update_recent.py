@@ -215,7 +215,51 @@ def activity_snake(n_weeks=5):
     (README.parent / "cards" / "activity.svg").write_text(svg, encoding="utf-8")
 
 
-activity_snake()
+def get_json(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "profile-stats"})
+    with urllib.request.urlopen(req, timeout=30) as f:
+        return json.load(f)
+
+
+def gh_json(*args):
+    return json.loads(subprocess.run(["gh", "api", *args], capture_output=True,
+                                     text=True, encoding="utf-8", check=True).stdout)
+
+
+def impact():
+    mods = [m for m in get_json("https://mods.windhawk.net/catalog.json")["mods"].values()
+            if m.get("metadata", {}).get("author") == "Solo_mag"]
+    wh_users = sum(m["details"]["users"] for m in mods)
+    votes = sum(m["details"]["ratingUsers"] for m in mods)
+    stars = sum(m["details"]["rating"] * m["details"]["ratingUsers"] for m in mods) / max(votes, 1) / 2
+    downloads = sum(a["download_count"] for r in ("LibreRadio", "GaGa", "scryfall-toolkit", "TidalConnectTailscale")
+                    for rel in gh_json(f"repos/{USER}/{r}/releases?per_page=100") for a in rel["assets"])
+    amo = get_json("https://addons.mozilla.org/api/v5/addons/addon/scryfall-toolkit/")["average_daily_users"]
+    prs = gh_json("-X", "GET", "search/issues", "-f",
+                  f"q=author:{USER} is:pr is:merged is:public -user:{USER}")["total_count"]
+    tiles = [
+        (wh_users, "people use my Windhawk mods", f"{len(mods)} mods · rated {stars:.1f} ★ by {votes}"),
+        (downloads, "app downloads", "LibreRadio, GaGa, scryfall-toolkit…"),
+        (prs, "PRs merged upstream", "TidaLuna, luna-plugins, Windhawk…"),
+        (amo, "daily Firefox users", "scryfall-toolkit on AMO"),
+    ]
+    tw, th, g = 200, 104, 10
+    W = 4 * tw + 3 * g
+    parts = []
+    for i, (num, label, sub) in enumerate(tiles):
+        x = i * (tw + g)
+        parts.append(f'<rect x="{x + .5}" y=".5" width="{tw - 1}" height="{th - 1}" rx="10" fill="#2f81f7" fill-opacity="0.06" stroke="#8b949e" stroke-opacity="0.35"/>'
+                     f'<text x="{x + 18}" y="46" font-size="32" font-weight="700" fill="#2f81f7">{num}</text>'
+                     f'<text x="{x + 18}" y="70" font-size="13" font-weight="600" fill="#8b949e">{esc(label)}</text>'
+                     f'<text x="{x + 18}" y="88" font-size="11" fill="#8b949e" fill-opacity="0.8">{esc(sub)}</text>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{th}" viewBox="0 0 {W} {th}">'
+           f'<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif">{"".join(parts)}</g></svg>')
+    (README.parent / "cards").mkdir(exist_ok=True)
+    (README.parent / "cards" / "impact.svg").write_text(svg, encoding="utf-8")
+
+
+impact()
 
 text = README.read_text(encoding="utf-8")
 new = re.sub(r"(<!-- recent:start -->\n).*?(<!-- recent:end -->)",

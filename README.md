@@ -7,6 +7,8 @@
   <b>Kotlin · C# · TypeScript · Xposed/LSPosed · Frida · BepInEx</b>
 </p>
 
+<p align="center"><img src="./cards/impact.svg" width="100%"></p>
+
 ### 🔨 Recently merged
 
 <!-- recent:start -->
@@ -17,12 +19,6 @@
 - [Test the real Tracer, ftch and redux actions, and fix Messager's warn severity](https://github.com/Inrixia/TidaLuna/pull/311) — **TidaLuna** · 2026-11-27
 - [Remove an unreachable check in resolveAbsolutePath and test its fallback](https://github.com/Inrixia/TidaLuna/pull/327) — **TidaLuna** · 2026-11-27
 <!-- recent:end -->
-
-<sub>Updated daily · 42 PRs in TidaLuna, 24 in luna-plugins, 10 in FacebookAppAdsRemover</sub>
-
-### 📈 Last 5 weeks
-
-<p align="center"><img src="./cards/activity.svg" width="560"></p>
 
 <details>
 <summary><b>More projects</b></summary>
