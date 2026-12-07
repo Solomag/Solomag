@@ -150,7 +150,72 @@ def activity3d(n_weeks=5):
     (README.parent / "cards" / "activity.svg").write_text(svg, encoding="utf-8")
 
 
-activity3d()
+def activity_snake(n_weeks=5):
+    q = 'query{user(login:"%s"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount weekday}}}}}}' % USER
+    r = json.loads(subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"], capture_output=True,
+                                  text=True, encoding="utf-8", check=True).stdout)
+    weeks = r["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"][-n_weeks:]
+    cs, gap, L, T = 30, 6, 60, 34
+    levels = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    counts = sorted(d["contributionCount"] for w in weeks for d in w["contributionDays"] if d["contributionCount"])
+    qs = [counts[int(len(counts) * k / 4)] for k in (1, 2, 3)] if counts else [1, 2, 3]
+
+    def level(n):
+        return 0 if n == 0 else 1 + sum(n >= t for t in qs)
+
+    cells = []  # snake order: week by week, alternating direction
+    for r_, w in enumerate(weeks):
+        ds = w["contributionDays"]
+        ds = ds if r_ % 2 == 0 else ds[::-1]
+        for d in ds:
+            cells.append((L + d["weekday"] * (cs + gap), T + r_ * (cs + gap), d))
+    N, seg, pause = len(cells), 5, 8
+    steps = N + seg + pause
+    dur = steps * 0.22
+    kt = ";".join(f"{s / steps:.4f}" for s in range(steps)) + ";1"
+    out = []
+    for i, (x, y, d) in enumerate(cells):
+        lv = level(d["contributionCount"])
+        title = f'<title>{d["date"]}: {d["contributionCount"]}</title>'
+        if lv:
+            t1, t2 = (i + 1) / steps, (N + seg + 2) / steps
+            out.append(f'<rect x="{x}" y="{y}" width="{cs}" height="{cs}" rx="6" fill="{levels[lv]}">{title}'
+                       f'<animate attributeName="fill" values="{levels[lv]};{levels[0]};{levels[lv]}" keyTimes="0;{t1:.4f};{t2:.4f}" '
+                       f'calcMode="discrete" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>')
+        else:
+            out.append(f'<rect x="{x}" y="{y}" width="{cs}" height="{cs}" rx="6" fill="{levels[0]}">{title}</rect>')
+    for k in range(seg):
+        pos = [cells[min(max(s - k, 0), N - 1)] for s in range(steps)]
+        vis = ["1" if 0 <= s - k < N + k and s < N + seg else "0" for s in range(steps)]
+        xs = ";".join(str(p[0] + 3) for p in pos) + f";{pos[-1][0] + 3}"
+        ys = ";".join(str(p[1] + 3) for p in pos) + f";{pos[-1][1] + 3}"
+        op = ";".join(vis) + ";0"
+        a = f'calcMode="discrete" keyTimes="{kt}" dur="{dur:.2f}s" repeatCount="indefinite"'
+        out.append(f'<rect width="{cs - 6}" height="{cs - 6}" rx="{8 if k == 0 else 5}" fill="#2f81f7" fill-opacity="{1 - k * 0.15:.2f}">'
+                   f'<animate attributeName="x" values="{xs}" {a}/><animate attributeName="y" values="{ys}" {a}/>'
+                   f'<animate attributeName="opacity" values="{op}" {a}/></rect>')
+    font = 'font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif" fill="#8b949e"'
+    heads = "".join(f'<text x="{L + i * (cs + gap) + cs / 2}" y="{T - 10}" text-anchor="middle">{n}</text>'
+                    for i, n in enumerate(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]))
+    rows = "".join(f'<text x="{L - 10}" y="{T + i * (cs + gap) + cs / 2 + 4}" text-anchor="end">'
+                   f'{w["contributionDays"][0]["date"][8:]}.{w["contributionDays"][0]["date"][5:7]}</text>' for i, w in enumerate(weeks))
+    total = sum(d["contributionCount"] for w in weeks for d in w["contributionDays"])
+    W = L + 7 * (cs + gap) + 190
+    H = T + n_weeks * (cs + gap) + 6
+    best = max((d for w in weeks for d in w["contributionDays"]), key=lambda d: d["contributionCount"])
+    side = (f'<text x="{W - 10}" y="{T + 20}" text-anchor="end" font-size="26" font-weight="600" fill="#39d353">{total}</text>'
+            f'<text x="{W - 10}" y="{T + 40}" text-anchor="end">contributions in 5 weeks</text>'
+            f'<text x="{W - 10}" y="{T + 70}" text-anchor="end">best day: {best["contributionCount"]}</text>'
+            f'<text x="{W - 10}" y="{T + 86}" text-anchor="end">{best["date"][8:]}.{best["date"][5:7]}</text>'
+            + "".join(f'<rect x="{W - 10 - (5 - i) * 16}" y="{T + 110}" width="12" height="12" rx="3" fill="{c}"/>' for i, c in enumerate(levels))
+            + f'<text x="{W - 94}" y="{T + 120}" text-anchor="end" font-size="10">less</text>'
+            f'<text x="{W - 10}" y="{T + 136}" text-anchor="end" font-size="10">more</text>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+           f'<g {font} font-size="11">{heads}{rows}{side}</g>{"".join(out)}</svg>')
+    (README.parent / "cards" / "activity.svg").write_text(svg, encoding="utf-8")
+
+
+activity_snake()
 
 text = README.read_text(encoding="utf-8")
 new = re.sub(r"(<!-- recent:start -->\n).*?(<!-- recent:end -->)",
