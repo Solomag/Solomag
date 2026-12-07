@@ -227,6 +227,22 @@ def gh_json(*args):
                                      text=True, encoding="utf-8", check=True).stdout)
 
 
+def font_css():
+    """Inline Inter (latin subset) so the card looks the same everywhere: <img> SVGs can't load web fonts."""
+    import base64
+    import urllib.request
+    ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36"}
+    css = urllib.request.urlopen(urllib.request.Request(
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&text="
+        "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%26%C2%B7%E2%98%85%2C.-%20",
+        headers=ua), timeout=30).read().decode()
+    out = []
+    for w, url in re.findall(r"font-weight: (\d+);\s*src: url\((\S+?)\)", css):
+        data = base64.b64encode(urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=30).read()).decode()
+        out.append(f"@font-face{{font-family:Inter;font-weight:{w};src:url(data:font/woff2;base64,{data})}}")
+    return "".join(out)
+
+
 def impact():
     mods = [m for m in get_json("https://mods.windhawk.net/catalog.json")["mods"].values()
             if m.get("metadata", {}).get("author") == "Solo_mag"]
@@ -242,27 +258,29 @@ def impact():
         headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36",
                  "Accept-Language": "en"})
     with urllib.request.urlopen(cws, timeout=30) as f:
-        m = re.search(r">([\d,]+) users?<", f.read().decode("utf-8", "replace"))
+        m = re.search(r">([\d,]+)\s+users?<", f.read().decode("utf-8", "replace"))
     chrome = int(m.group(1).replace(",", "")) if m else 0
     prs = gh_json("-X", "GET", "search/issues", "-f",
                   f"q=author:{USER} is:pr is:merged is:public -user:{USER}")["total_count"]
     tiles = [
-        (wh_users, "people use my Windhawk mods", f"{len(mods)} mods · rated {stars:.1f} ★ by {votes}"),
-        (downloads, "app downloads", "LibreRadio, GaGa and more"),
-        (prs, "PRs merged upstream", "TidaLuna, luna-plugins and more"),
-        (amo + chrome, "scryfall-toolkit users", f"{chrome} Chrome · {amo} Firefox"),
+        (wh_users, "Windhawk mod users", f"{len(mods)} mods · {stars:.1f} ★"),
+        (downloads, "app downloads", "LibreRadio, GaGa & more"),
+        (prs, "PRs merged upstream", "TidaLuna, luna-plugins & more"),
+        (amo + chrome, "extension users", f"{chrome} Chrome · {amo} Firefox"),
     ]
-    tw, th, g = 200, 104, 10
+    tw, th, g = 200, 112, 10
     W = 4 * tw + 3 * g
     parts = []
     for i, (num, label, sub) in enumerate(tiles):
         x = i * (tw + g)
-        parts.append(f'<rect x="{x + .5}" y=".5" width="{tw - 1}" height="{th - 1}" rx="10" fill="#2f81f7" fill-opacity="0.06" stroke="#8b949e" stroke-opacity="0.35"/>'
-                     f'<text x="{x + 18}" y="46" font-size="32" font-weight="700" fill="#2f81f7">{num}</text>'
-                     f'<text x="{x + 18}" y="70" font-size="13" font-weight="600" fill="#8b949e">{esc(label)}</text>'
-                     f'<text x="{x + 18}" y="88" font-size="11" fill="#8b949e" fill-opacity="0.8">{esc(sub)}</text>')
+        cx = x + tw / 2
+        parts.append(f'<rect x="{x + .5}" y=".5" width="{tw - 1}" height="{th - 1}" rx="12" fill="#2f81f7" fill-opacity="0.06" stroke="#8b949e" stroke-opacity="0.3"/>'
+                     f'<text x="{cx}" y="50" text-anchor="middle" font-size="34" font-weight="700" fill="#2f81f7" letter-spacing="-1">{num}</text>'
+                     f'<text x="{cx}" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#8b949e">{esc(label)}</text>'
+                     f'<text x="{cx}" y="95" text-anchor="middle" font-size="11" fill="#8b949e" fill-opacity="0.75">{esc(sub)}</text>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{th}" viewBox="0 0 {W} {th}">'
-           f'<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif">{"".join(parts)}</g></svg>')
+           f'<style>{font_css()}</style>'
+           f'<g font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">{"".join(parts)}</g></svg>')
     (README.parent / "cards").mkdir(exist_ok=True)
     (README.parent / "cards" / "impact.svg").write_text(svg, encoding="utf-8")
 
