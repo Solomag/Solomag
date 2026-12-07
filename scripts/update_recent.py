@@ -130,16 +130,15 @@ def activity3d(n_weeks=5):
         shapes.append(f'<polygon points="{left}" fill="{shade(base, 0.6)}"/>'
                       f'<polygon points="{right}" fill="{shade(base, 0.78)}"/>'
                       f'<polygon points="{top_face}" fill="{base}" stroke="#0d1117" stroke-opacity="0.25"/>')
-    names = {1: "Mon", 3: "Wed", 5: "Fri"}
-    for row, nm in names.items():
-        shapes.append(f'<text x="{ox - row * tw - tw - 6}" y="{oy + row * th + th + 4}" text-anchor="end" font-size="11" fill="#8b949e" font-family="Segoe UI,Arial,sans-serif">{nm}</text>')
-    for c, w in enumerate(weeks):
-        d = w["contributionDays"][0]["date"]
-        shapes.append(f'<text x="{ox + (c - 7) * tw + 10}" y="{oy + (c + 7) * th + th + 10}" font-size="11" fill="#8b949e" font-family="Segoe UI,Arial,sans-serif">wk {d[8:]}.{d[5:7]}</text>')
+    dates = {(c, d["weekday"]): d["date"] for c, w in enumerate(weeks) for d in w["contributionDays"]}
     for c, row, n in sorted(days, key=lambda d: d[0] + d[1]):
         if n >= top * 0.3:
             x, y = ox + (c - row) * tw, oy + (c + row) * th
-            shapes.append(f'<text x="{x}" y="{y - n * hmax / top + th + 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif">{n}</text>')
+            ty = y - n * hmax / top + th
+            dt = dates[(c, row)]
+            shapes.append(f'<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#ffffff">'
+                          f'<text x="{x}" y="{ty}" font-size="12" font-weight="700">{n}</text>'
+                          f'<text x="{x}" y="{ty + 12}" font-size="9" fill-opacity="0.85">{dt[8:]}.{dt[5:7]}</text></g>')
     first, last = weeks[0]["contributionDays"][0]["date"], weeks[-1]["contributionDays"][-1]["date"]
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 {"".join(shapes)}
