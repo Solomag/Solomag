@@ -240,8 +240,8 @@ def impact():
                   f"q=author:{USER} is:pr is:merged is:public -user:{USER}")["total_count"]
     tiles = [
         (wh_users, "people use my Windhawk mods", f"{len(mods)} mods · rated {stars:.1f} ★ by {votes}"),
-        (downloads, "app downloads", "LibreRadio, GaGa, scryfall-toolkit…"),
-        (prs, "PRs merged upstream", "TidaLuna, luna-plugins, Windhawk…"),
+        (downloads, "app downloads", "LibreRadio, GaGa and more"),
+        (prs, "PRs merged upstream", "TidaLuna, luna-plugins and more"),
         (amo, "daily Firefox users", "scryfall-toolkit on AMO"),
     ]
     tw, th, g = 200, 104, 10
