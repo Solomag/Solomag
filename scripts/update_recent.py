@@ -72,8 +72,6 @@ def card(full):
     path.write_text(svg, encoding="utf-8")
 
 
-for c in CARDS:
-    card(c)
 
 
 def activity():
@@ -101,7 +99,49 @@ def activity():
     (README.parent / "cards" / "activity.svg").write_text(svg, encoding="utf-8")
 
 
-activity()
+def shade(hex_, k):
+    r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % (int(r * k), int(g * k), int(b * k))
+
+
+def activity3d(n_weeks=5):
+    q = 'query{user(login:"%s"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount weekday}}}}}}' % USER
+    r = json.loads(subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"], capture_output=True,
+                                  text=True, encoding="utf-8", check=True).stdout)
+    weeks = r["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"][-n_weeks:]
+    days = [(c, d["weekday"], d["contributionCount"]) for c, w in enumerate(weeks) for d in w["contributionDays"]]
+    top = max(max(n for _, _, n in days), 1)
+    total = sum(n for _, _, n in days)
+    tw, th, hmax = 34, 17, 130
+    ox, oy = 7 * tw + 20, hmax + 40
+    W, H = (n_weeks + 7) * tw + 40, oy + (n_weeks + 7) * th + 20
+    shapes = []
+    for c, row, n in sorted(days, key=lambda d: d[0] + d[1]):
+        x, y = ox + (c - row) * tw, oy + (c + row) * th
+        h = n * hmax / top
+        if n:
+            base = ["#9ec5fe", "#6ea8fe", "#2f81f7", "#1f6feb"][min(3, int(4 * n / (top + 1)))]
+        else:
+            base = "#3d444d"
+        t = y - h
+        top_face = f"{x},{t} {x + tw},{t + th} {x},{t + 2 * th} {x - tw},{t + th}"
+        left = f"{x - tw},{t + th} {x},{t + 2 * th} {x},{y + 2 * th} {x - tw},{y + th}"
+        right = f"{x + tw},{t + th} {x},{t + 2 * th} {x},{y + 2 * th} {x + tw},{y + th}"
+        shapes.append(f'<polygon points="{left}" fill="{shade(base, 0.6)}"/>'
+                      f'<polygon points="{right}" fill="{shade(base, 0.78)}"/>'
+                      f'<polygon points="{top_face}" fill="{base}" stroke="#0d1117" stroke-opacity="0.25"/>')
+    first, last = weeks[0]["contributionDays"][0]["date"], weeks[-1]["contributionDays"][-1]["date"]
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+{"".join(shapes)}
+<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif" fill="#8b949e">
+<text x="{W - 20}" y="30" font-size="22" font-weight="600" fill="#2f81f7" text-anchor="end">{total}</text>
+<text x="{W - 20}" y="50" font-size="12" text-anchor="end">contributions · {first[5:].replace("-", ".")}–{last[5:].replace("-", ".")}</text>
+<text x="{W - 20}" y="66" font-size="12" text-anchor="end">peak {top} in a day</text>
+</g></svg>'''
+    (README.parent / "cards" / "activity.svg").write_text(svg, encoding="utf-8")
+
+
+activity3d()
 
 text = README.read_text(encoding="utf-8")
 new = re.sub(r"(<!-- recent:start -->\n).*?(<!-- recent:end -->)",

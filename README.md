@@ -7,17 +7,6 @@
   <b>Kotlin · C# · TypeScript · Xposed/LSPosed · Frida · BepInEx</b>
 </p>
 
-### ⭐ Featured
-
-<p align="center">
-  <a href="https://github.com/ssorgatem/tesl-reborn-android"><img src="./cards/tesl-reborn-android.svg" width="49%"></a>
-  <a href="https://github.com/Solomag/scryfall-toolkit"><img src="./cards/scryfall-toolkit.svg" width="49%"></a>
-  <a href="https://github.com/Solomag/lunatic-ui"><img src="./cards/lunatic-ui.svg" width="49%"></a>
-  <a href="https://github.com/Solomag/LibreRadio"><img src="./cards/LibreRadio.svg" width="49%"></a>
-</p>
-
-<sub>tesl-reborn-android — main contributor · scryfall-toolkit on <a href="https://chromewebstore.google.com/detail/scryfall-toolkit-preview/ofpociogpmmgfjgjnfppnllabhjjnclf">Chrome</a> and <a href="https://addons.mozilla.org/firefox/addon/scryfall-toolkit/">Firefox</a></sub>
-
 ### 🔨 Recently merged
 
 <!-- recent:start -->
@@ -31,13 +20,17 @@
 
 <sub>Updated daily · 42 PRs in TidaLuna, 24 in luna-plugins, 10 in FacebookAppAdsRemover</sub>
 
-### 📈 Last 31 days
+### 📈 Last 5 weeks
 
-<img src="./cards/activity.svg" width="100%">
+<p align="center"><img src="./cards/activity.svg" width="560"></p>
 
 <details>
 <summary><b>More projects</b></summary>
 
+- **[tesl-reborn-android](https://github.com/ssorgatem/tesl-reborn-android)** — main contributor: TES Legends back on Android
+- **[scryfall-toolkit](https://github.com/Solomag/scryfall-toolkit)** — on [Chrome](https://chromewebstore.google.com/detail/scryfall-toolkit-preview/ofpociogpmmgfjgjnfppnllabhjjnclf) and [Firefox](https://addons.mozilla.org/firefox/addon/scryfall-toolkit/)
+- **[Lunatic](https://github.com/Solomag/lunatic-ui)** — TIDAL-native settings UI for TidaLuna
+- **[LibreRadio](https://github.com/Solomag/LibreRadio)** — ad-free internet radio for Android
 - **[GaGa](https://github.com/Solomag/GaGa)** — tiny radio player for the Windows tray, one exe
 - **[TidalConnectTailscale](https://github.com/Solomag/TidalConnectTailscale)** — TIDAL Connect to your PC over Tailscale, also on mobile data
 - **[RDT-Android](https://github.com/Solomag/RDT-Android)** — deck tracker for the TESL Reborn Android port

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120">
-<rect x="0.5" y="0.5" width="399" height="119" rx="8" fill="none" stroke="#8b949e" stroke-opacity="0.35"/>
-<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif">
-<text x="20" y="32" font-size="16" font-weight="600" fill="#2f81f7">LibreRadio</text>
-<text x="20" y="58" font-size="13" fill="#8b949e"><tspan x="20" dy="0">Libre Radio: free, ad-free fork of Open Radio</tspan><tspan x="20" dy="18">(Apache 2.0) internet radio for Android, Auto, TV…</tspan></text>
-<circle cx="26" cy="100" r="6" fill="#A97BFF"/>
-<text x="38" y="104" font-size="12" fill="#8b949e">Kotlin</text>
-<text x="380" y="104" font-size="12" fill="#8b949e" text-anchor="end">★ 0</text>
-</g></svg>

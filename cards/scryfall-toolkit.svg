@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120">
-<rect x="0.5" y="0.5" width="399" height="119" rx="8" fill="none" stroke="#8b949e" stroke-opacity="0.35"/>
-<g font-family="Segoe UI,Ubuntu,Helvetica,Arial,sans-serif">
-<text x="20" y="32" font-size="16" font-weight="600" fill="#2f81f7">scryfall-toolkit</text>
-<text x="20" y="58" font-size="13" fill="#8b949e"><tspan x="20" dy="0">An independent browser extension for Scryfall:</tspan><tspan x="20" dy="18">shared card clipboard, Tagger tags, extra format…</tspan></text>
-<circle cx="26" cy="100" r="6" fill="#F1E05A"/>
-<text x="38" y="104" font-size="12" fill="#8b949e">JavaScript</text>
-<text x="380" y="104" font-size="12" fill="#8b949e" text-anchor="end">★ 1</text>
-</g></svg>
