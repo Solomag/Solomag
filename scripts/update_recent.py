@@ -257,8 +257,18 @@ def impact():
         "https://chromewebstore.google.com/detail/ofpociogpmmgfjgjnfppnllabhjjnclf?hl=en",
         headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36",
                  "Accept-Language": "en"})
-    with urllib.request.urlopen(cws, timeout=30) as f:
-        m = re.search(r">([\d,]+)\s+users?<", f.read().decode("utf-8", "replace"))
+    m = None
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(cws, timeout=30) as f:
+                m = re.search(r">([\d,]+)\s+users?<", f.read().decode("utf-8", "replace"))
+        except OSError:
+            pass
+        if m:
+            break
+    if not m:  # store sometimes serves a page without the count: keep the last known value
+        old = pathlib.Path("cards/impact.svg")
+        m = old.exists() and re.search(r">([\d,]+) Chrome", old.read_text(encoding="utf-8"))
     chrome = int(m.group(1).replace(",", "")) if m else 0
     prs = gh_json("-X", "GET", "search/issues", "-f",
                   f"q=author:{USER} is:pr is:merged is:public -user:{USER}")["total_count"]
