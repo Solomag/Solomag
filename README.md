@@ -12,12 +12,12 @@
 ### 🔨 Recently merged
 
 <!-- recent:start -->
+- [fix(keybox): scheduled keybox_watch no longer dies on /dev/null output](https://github.com/dpejoh/specter/pull/129) — **specter** · 2026-12-15
 - [Sharp Taskbar Icons 1.1.1: add See also](https://github.com/ramensoftware/windhawk-mods/pull/8451) — **windhawk-mods** · 2026-12-08
 - [Tray Ghost Icon Cleaner 1.0.1: add See also](https://github.com/ramensoftware/windhawk-mods/pull/8450) — **windhawk-mods** · 2026-12-08
 - [Update rdp-icon-refresh to 1.1](https://github.com/ramensoftware/windhawk-mods/pull/8045) — **windhawk-mods** · 2026-11-29
 - [tidal-test-instance: explicit login flag, start lock, cleanup, copy instead of hard links](https://github.com/Inrixia/TidaLuna/pull/350) — **TidaLuna** · 2026-11-28
 - [Reject interceptActionResp when a failure action arrives](https://github.com/Inrixia/TidaLuna/pull/313) — **TidaLuna** · 2026-11-28
-- [Ignore unknown quality tags in Quality and MediaItem](https://github.com/Inrixia/TidaLuna/pull/314) — **TidaLuna** · 2026-11-27
 <!-- recent:end -->
 
 <details>
