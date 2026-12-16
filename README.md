@@ -34,7 +34,7 @@
 <details>
 <summary><b>More projects</b></summary>
 
-- **[tesl-reborn-android](https://github.com/ssorgatem/tesl-reborn-android)** — main contributor: TES Legends back on Android
+- **[tesl-reborn-android](https://github.com/Solomag/tesl-reborn-android)** — maintainer: TES Legends back on Android
 - **[psp-debug-bridge](https://github.com/Solomag/psp-debug-bridge)** — adb for the PSP: screenshots, live view, buttons, files and game launch from a PC over Wi-Fi or USB
 - **[scryfall-toolkit](https://github.com/Solomag/scryfall-toolkit)** — Scryfall extension: shared card clipboard, Tagger tags, extra legalities, optional deck-editor module; on [Chrome](https://chromewebstore.google.com/detail/scryfall-toolkit-preview/ofpociogpmmgfjgjnfppnllabhjjnclf) and [Firefox](https://addons.mozilla.org/firefox/addon/scryfall-toolkit/)
 - **[Lunatic](https://github.com/Solomag/lunatic-ui)** — TIDAL-native settings UI for TidaLuna

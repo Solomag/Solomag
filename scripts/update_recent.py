@@ -23,7 +23,7 @@ for i in items[:LIMIT]:
     title = i["title"].replace("|", "\\|")
     lines.append(f"- [{title}]({i['html_url']}) — **{repo.split('/')[1]}** · {date}")
 
-CARDS = ["ssorgatem/tesl-reborn-android", "Solomag/scryfall-toolkit",
+CARDS = ["Solomag/tesl-reborn-android", "Solomag/scryfall-toolkit",
          "Solomag/lunatic-ui", "Solomag/LibreRadio"]
 LANG_COLORS = {"Kotlin": "#A97BFF", "TypeScript": "#3178C6", "JavaScript": "#F1E05A",
                "C#": "#178600", "Java": "#B07219", "Python": "#3572A5"}
@@ -249,7 +249,7 @@ def impact():
     wh_users = sum(m["details"]["users"] for m in mods)
     votes = sum(m["details"]["ratingUsers"] for m in mods)
     stars = sum(m["details"]["rating"] * m["details"]["ratingUsers"] for m in mods) / max(votes, 1) / 2
-    downloads = sum(a["download_count"] for r in ("LibreRadio", "GaGa", "scryfall-toolkit", "TidalConnectTailscale")
+    downloads = sum(a["download_count"] for r in ("LibreRadio", "GaGa", "scryfall-toolkit", "TidalConnectTailscale", "tesl-reborn-android")
                     for rel in gh_json(f"repos/{USER}/{r}/releases?per_page=100") for a in rel["assets"])
     amo = get_json("https://addons.mozilla.org/api/v5/addons/addon/scryfall-toolkit/")["average_daily_users"]
     import urllib.request
