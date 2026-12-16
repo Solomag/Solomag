@@ -295,9 +295,38 @@ def impact():
     (README.parent / "cards" / "impact.svg").write_text(svg, encoding="utf-8")
 
 
+def upstream(min_stars=500):
+    """Bigger open-source projects with merged PRs, most-starred first."""
+    counts = {}
+    for page in range(1, 11):
+        res = gh_json("-X", "GET", "search/issues", "-f",
+                      f"q=author:{USER} is:pr is:merged is:public -user:{USER}",
+                      "-f", "per_page=100", "-f", f"page={page}")
+        for i in res["items"]:
+            repo = i["repository_url"].split("/repos/")[1]
+            counts[repo] = counts.get(repo, 0) + 1
+        if len(res["items"]) < 100:
+            break
+    rows = []
+    for repo, n in counts.items():
+        r = gh_json(f"repos/{repo}")
+        if r["stargazers_count"] >= min_stars and not r["private"]:
+            rows.append((r["stargazers_count"], r["full_name"], r["html_url"], n))
+    rows.sort(reverse=True)
+    out = []
+    for stars, name, url, n in rows:
+        k = f"{stars / 1000:.1f}k".replace(".0k", "k") if stars >= 1000 else str(stars)
+        pr = f"https://github.com/{name}/pulls?q=is%3Apr+is%3Amerged+author%3A{USER}"
+        out.append(f"| [**{name}**]({url}) | ★ {k} | [{n} merged PR{'s' * (n != 1)}]({pr}) |")
+    return ["| Project | Stars | My work |", "|---|---|---|"] + out
+
+
 impact()
 
 text = README.read_text(encoding="utf-8")
+text = re.sub(r"(<!-- upstream:start -->\n).*?(<!-- upstream:end -->)",
+              lambda m: m.group(1) + "\n".join(upstream()) + "\n" + m.group(2),
+              text, flags=re.S)
 new = re.sub(r"(<!-- recent:start -->\n).*?(<!-- recent:end -->)",
              lambda m: m.group(1) + "\n".join(lines) + "\n" + m.group(2),
              text, flags=re.S)
