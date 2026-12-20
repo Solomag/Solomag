@@ -16,7 +16,7 @@
 |---|---|---|
 | [**MorpheApp/morphe-manager**](https://github.com/MorpheApp/morphe-manager) | ★ 11.8k | [1 merged PR](https://github.com/MorpheApp/morphe-manager/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**ramensoftware/windhawk-mods**](https://github.com/ramensoftware/windhawk-mods) | ★ 1.2k | [6 merged PRs](https://github.com/ramensoftware/windhawk-mods/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 889 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 890 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**Inrixia/TidaLuna**](https://github.com/Inrixia/TidaLuna) | ★ 632 | [81 merged PRs](https://github.com/Inrixia/TidaLuna/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 <!-- upstream:end -->
 
