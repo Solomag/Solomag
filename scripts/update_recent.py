@@ -295,7 +295,7 @@ def impact():
     (README.parent / "cards" / "impact.svg").write_text(svg, encoding="utf-8")
 
 
-def upstream(min_stars=500):
+def upstream(min_stars=250):
     """Bigger open-source projects with merged PRs, most-starred first."""
     counts = {}
     for page in range(1, 11):

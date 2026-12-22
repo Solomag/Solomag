@@ -18,6 +18,7 @@
 | [**ramensoftware/windhawk-mods**](https://github.com/ramensoftware/windhawk-mods) | ★ 1.3k | [6 merged PRs](https://github.com/ramensoftware/windhawk-mods/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 899 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**Inrixia/TidaLuna**](https://github.com/Inrixia/TidaLuna) | ★ 633 | [81 merged PRs](https://github.com/Inrixia/TidaLuna/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**Inrixia/luna-plugins**](https://github.com/Inrixia/luna-plugins) | ★ 273 | [24 merged PRs](https://github.com/Inrixia/luna-plugins/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 <!-- upstream:end -->
 
 ### 🔨 Recently merged
