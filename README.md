@@ -14,21 +14,21 @@
 <!-- upstream:start -->
 | Project | Stars | My work |
 |---|---|---|
-| [**MorpheApp/morphe-manager**](https://github.com/MorpheApp/morphe-manager) | ★ 11.8k | [1 merged PR](https://github.com/MorpheApp/morphe-manager/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**ramensoftware/windhawk-mods**](https://github.com/ramensoftware/windhawk-mods) | ★ 1.2k | [6 merged PRs](https://github.com/ramensoftware/windhawk-mods/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 893 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**MorpheApp/morphe-manager**](https://github.com/MorpheApp/morphe-manager) | ★ 11.9k | [1 merged PR](https://github.com/MorpheApp/morphe-manager/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**ramensoftware/windhawk-mods**](https://github.com/ramensoftware/windhawk-mods) | ★ 1.3k | [6 merged PRs](https://github.com/ramensoftware/windhawk-mods/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 899 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**Inrixia/TidaLuna**](https://github.com/Inrixia/TidaLuna) | ★ 632 | [81 merged PRs](https://github.com/Inrixia/TidaLuna/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 <!-- upstream:end -->
 
 ### 🔨 Recently merged
 
 <!-- recent:start -->
+- [Video speed: play every video at a chosen speed](https://github.com/Loukious/FacebookAppAdsRemover/pull/36) — **FacebookAppAdsRemover** · 2026-12-21
+- [Back leaves the feed: Back on the News Feed exits instead of scrolling up and refreshing](https://github.com/Loukious/FacebookAppAdsRemover/pull/33) — **FacebookAppAdsRemover** · 2026-12-21
+- [fix(hook): resolve account menu targets structurally on Play Store 55](https://github.com/hxreborn/playstore-adblock/pull/62) — **playstore-adblock** · 2026-12-21
 - [fix: Ask before a root mount install restores an older stock version](https://github.com/MorpheApp/morphe-manager/pull/1662) — **morphe-manager** · 2026-12-16
 - [fix(keybox): scheduled keybox_watch no longer dies on /dev/null output](https://github.com/dpejoh/specter/pull/129) — **specter** · 2026-12-15
 - [Sharp Taskbar Icons 1.1.1: add See also](https://github.com/ramensoftware/windhawk-mods/pull/8451) — **windhawk-mods** · 2026-12-08
-- [Tray Ghost Icon Cleaner 1.0.1: add See also](https://github.com/ramensoftware/windhawk-mods/pull/8450) — **windhawk-mods** · 2026-12-08
-- [Update rdp-icon-refresh to 1.1](https://github.com/ramensoftware/windhawk-mods/pull/8045) — **windhawk-mods** · 2026-11-29
-- [tidal-test-instance: explicit login flag, start lock, cleanup, copy instead of hard links](https://github.com/Inrixia/TidaLuna/pull/350) — **TidaLuna** · 2026-11-28
 <!-- recent:end -->
 
 <details>
