@@ -24,12 +24,12 @@
 ### 🔨 Recently merged
 
 <!-- recent:start -->
+- [usbhostfs_pc: serve the PSP's earlier session when it never takes the handshake](https://github.com/pspdev/psplinkusb/pull/86) — **psplinkusb** · 2026-12-26
+- [fix(hook): keep hidden tabs off screen after a long background stay and behind a link's sheet](https://github.com/hxreborn/playstore-adblock/pull/69) — **playstore-adblock** · 2026-12-26
+- [usbAsyncReadWithTimeout: restore k1 on every path, return the wait's error](https://github.com/pspdev/psplinkusb/pull/85) — **psplinkusb** · 2026-12-26
 - [fix: Keep split archives under the version they hold](https://github.com/MorpheApp/morphe-manager/pull/1702) — **morphe-manager** · 2026-12-23
 - [Add PSP Debug Bridge](https://github.com/pspdev/homebrew/pull/11) — **homebrew** · 2026-12-23
 - [fix(hook): treat a link to a store tab root as a launch](https://github.com/hxreborn/playstore-adblock/pull/65) — **playstore-adblock** · 2026-12-22
-- [fix(hook): hide Play Store 55 home promotions served as other card kinds](https://github.com/hxreborn/playstore-adblock/pull/64) — **playstore-adblock** · 2026-12-22
-- [fix(hook): restore structural fallbacks for the account menu targets](https://github.com/hxreborn/playstore-adblock/pull/63) — **playstore-adblock** · 2026-12-22
-- [Video speed: play every video at a chosen speed](https://github.com/Loukious/FacebookAppAdsRemover/pull/36) — **FacebookAppAdsRemover** · 2026-12-21
 <!-- recent:end -->
 
 <details>
