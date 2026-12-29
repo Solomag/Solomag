@@ -17,22 +17,22 @@
 | [**MorpheApp/morphe-manager**](https://github.com/MorpheApp/morphe-manager) | ★ 12.2k | [2 merged PRs](https://github.com/MorpheApp/morphe-manager/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**wasi-master/wmkeyboard**](https://github.com/wasi-master/wmkeyboard) | ★ 1.4k | [1 merged PR](https://github.com/wasi-master/wmkeyboard/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**ramensoftware/windhawk-mods**](https://github.com/ramensoftware/windhawk-mods) | ★ 1.3k | [6 merged PRs](https://github.com/ramensoftware/windhawk-mods/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**hxreborn/morphe-patches**](https://github.com/hxreborn/morphe-patches) | ★ 959 | [1 merged PR](https://github.com/hxreborn/morphe-patches/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 906 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**hxreborn/morphe-patches**](https://github.com/hxreborn/morphe-patches) | ★ 967 | [1 merged PR](https://github.com/hxreborn/morphe-patches/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 908 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**Inrixia/TidaLuna**](https://github.com/Inrixia/TidaLuna) | ★ 636 | [81 merged PRs](https://github.com/Inrixia/TidaLuna/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**uofw/uofw**](https://github.com/uofw/uofw) | ★ 458 | [1 merged PR](https://github.com/uofw/uofw/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**uofw/uofw**](https://github.com/uofw/uofw) | ★ 459 | [6 merged PRs](https://github.com/uofw/uofw/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**Inrixia/luna-plugins**](https://github.com/Inrixia/luna-plugins) | ★ 272 | [24 merged PRs](https://github.com/Inrixia/luna-plugins/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 <!-- upstream:end -->
 
 ### 🔨 Recently merged
 
 <!-- recent:start -->
+- [reboot: Document the FAT 8.3 short-name generator](https://github.com/uofw/uofw/pull/158) — **uofw** · 2026-12-28
+- [idstorage: Complete build integration and verify against 6.60](https://github.com/uofw/uofw/pull/160) — **uofw** · 2026-12-28
+- [modulemgr: Document the public user and kernel API](https://github.com/uofw/uofw/pull/157) — **uofw** · 2026-12-28
+- [ctrl.h: clarify that rX/rY are always 0 in SceCtrlData](https://github.com/uofw/uofw/pull/156) — **uofw** · 2026-12-28
+- [loadexec: use named hardware.h constants instead of raw MMIO addresses](https://github.com/uofw/uofw/pull/155) — **uofw** · 2026-12-28
 - [Add the ability to hide individual settings rows](https://github.com/wasi-master/wmkeyboard/pull/2016) — **wmkeyboard** · 2026-12-28
-- [usbcam: Fix event flag masks when waiting for the camera reply](https://github.com/uofw/uofw/pull/153) — **uofw** · 2026-12-27
-- [feat(Viber): add Mute business chats patch](https://github.com/hxreborn/morphe-patches/pull/1729) — **morphe-patches** · 2026-12-27
-- [usbhostfs_pc: serve the PSP's earlier session when it never takes the handshake](https://github.com/pspdev/psplinkusb/pull/86) — **psplinkusb** · 2026-12-26
-- [fix(hook): keep hidden tabs off screen after a long background stay and behind a link's sheet](https://github.com/hxreborn/playstore-adblock/pull/69) — **playstore-adblock** · 2026-12-26
-- [usbAsyncReadWithTimeout: restore k1 on every path, return the wait's error](https://github.com/pspdev/psplinkusb/pull/85) — **psplinkusb** · 2026-12-26
 <!-- recent:end -->
 
 <details>
