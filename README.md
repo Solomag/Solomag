@@ -17,9 +17,9 @@
 | [**MorpheApp/morphe-manager**](https://github.com/MorpheApp/morphe-manager) | ★ 12.3k | [2 merged PRs](https://github.com/MorpheApp/morphe-manager/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**wasi-master/wmkeyboard**](https://github.com/wasi-master/wmkeyboard) | ★ 1.4k | [1 merged PR](https://github.com/wasi-master/wmkeyboard/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**ramensoftware/windhawk-mods**](https://github.com/ramensoftware/windhawk-mods) | ★ 1.3k | [6 merged PRs](https://github.com/ramensoftware/windhawk-mods/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**hxreborn/morphe-patches**](https://github.com/hxreborn/morphe-patches) | ★ 995 | [1 merged PR](https://github.com/hxreborn/morphe-patches/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**hxreborn/morphe-patches**](https://github.com/hxreborn/morphe-patches) | ★ 1k | [1 merged PR](https://github.com/hxreborn/morphe-patches/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**dpejoh/specter**](https://github.com/dpejoh/specter) | ★ 909 | [1 merged PR](https://github.com/dpejoh/specter/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
-| [**Inrixia/TidaLuna**](https://github.com/Inrixia/TidaLuna) | ★ 639 | [81 merged PRs](https://github.com/Inrixia/TidaLuna/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
+| [**Inrixia/TidaLuna**](https://github.com/Inrixia/TidaLuna) | ★ 640 | [81 merged PRs](https://github.com/Inrixia/TidaLuna/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**uofw/uofw**](https://github.com/uofw/uofw) | ★ 459 | [6 merged PRs](https://github.com/uofw/uofw/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 | [**Inrixia/luna-plugins**](https://github.com/Inrixia/luna-plugins) | ★ 271 | [24 merged PRs](https://github.com/Inrixia/luna-plugins/pulls?q=is%3Apr+is%3Amerged+author%3ASolomag) |
 <!-- upstream:end -->
